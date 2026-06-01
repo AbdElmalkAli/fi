@@ -104,7 +104,7 @@ pipes.push({x:canvas.width,top:topH,bottom:topH+gap,passed:false});
 }
 
 function flap(){
-if(!gameOver) bird.v=-8;
+if(!gameOver) bird.v=-5.5;
 }
 
 document.addEventListener("keydown",e=>{
@@ -121,7 +121,7 @@ function update(){
 if(gameOver) return;
 
 
-bird.v+=0.45;
+bird.v+=0.25;
 bird.y+=bird.v;
 
 if(bird.y<0 || bird.y>canvas.height){
@@ -129,7 +129,7 @@ gameOver=true;
 document.getElementById("againBtn").style.display="inline-block";
 }
 for(let p of pipes){
-p.x-=3;
+p.x-=2;
 
 if(!p.passed && p.x+60<bird.x){
 p.passed=true;
@@ -192,6 +192,13 @@ document.getElementById("playBtn").onclick = () => {
     init();
     loop();
 };
+function flap(){
+if(!gameOver) bird.v=-4;
+}
+
+bird.v+=0.2;
+
+p.x-=1.5;
 
 </script>
 </body>
