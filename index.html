@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Flappy Bird Mobile</title>
+<style>
+body{
+margin:0;text-align:center;font-family:Arial;color:white;
+background:linear-gradient(#4fc3f7,#1976d2);
+overflow:hidden;
+}
+h2{margin:10px}
+#score{font-size:24px;font-weight:bold}
+canvas{
+background:linear-gradient(#87ceeb,#b3e5fc);
+border:3px solid white;
+border-radius:12px;
+max-width:95vw;
+}
+button{
+padding:10px 20px;font-size:18px;border:none;
+border-radius:10px;margin-top:10px;
+}
+</style>
+</head>
+<body>
+<h2>🐦 Flappy Bird</h2>
+<div id="score">0</div>
+<canvas id="game" width="360" height="600"></canvas><br>
+<button onclick="restart()">🔄 Restart</button>
+
+<script>
+const canvas=document.getElementById("game");
+const ctx=canvas.getContext("2d");
+
+let bird,pipes,score,gameOver;
+
+function init(){
+bird={x:80,y:250,v:0};
+pipes=[];
+score=0;
+gameOver=false;
+document.getElementById("score").innerText=score;
+}
+
+function addPipe(){
+let gap=150;
+let topH=Math.random()*250+50;
+pipes.push({x:canvas.width,top:topH,bottom:topH+gap,passed:false});
+}
+
+function flap(){
+if(!gameOver) bird.v=-8;
+}
+
+document.addEventListener("keydown",e=>{
+if(e.code==="Space") flap();
+});
+canvas.addEventListener("touchstart",flap);
+canvas.addEventListener("click",flap);
+
+setInterval(()=>{
+if(!gameOver) addPipe();
+},1800);
+
+function update(){
+if(gameOver) return;
+
+bird.v+=0.45;
+bird.y+=bird.v;
+
+if(bird.y<0 || bird.y>canvas.height){
+gameOver=true;
+}
+
+for(let p of pipes){
+p.x-=3;
+
+if(!p.passed && p.x+60<bird.x){
+p.passed=true;
+score++;
+document.getElementById("score").innerText=score;
+}
+
+if(
+bird.x+15>p.x &&
+bird.x-15<p.x+60 &&
+(bird.y-15<p.top || bird.y+15>p.bottom)
+){
+gameOver=true;
+}
+}
+
+pipes=pipes.filter(p=>p.x>-80);
+}
+
+function draw(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+for(let p of pipes){
+ctx.fillStyle="green";
+ctx.fillRect(p.x,0,60,p.top);
+ctx.fillRect(p.x,p.bottom,60,canvas.height-p.bottom);
+}
+
+ctx.fillStyle="yellow";
+ctx.beginPath();
+ctx.arc(bird.x,bird.y,15,0,Math.PI*2);
+ctx.fill();
+
+if(gameOver){
+ctx.fillStyle="black";
+ctx.font="40px Arial";
+ctx.fillText("Game Over",70,300);
+}
+}
+
+function loop(){
+update();
+draw();
+requestAnimationFrame(loop);
+}
+
+function restart(){
+init();
+}
+
+init();
+loop();
+</script>
+</body>
+</html>
