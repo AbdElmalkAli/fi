@@ -22,12 +22,65 @@ button{
 padding:10px 20px;font-size:18px;border:none;
 border-radius:10px;margin-top:10px;
 }
+#startScreen{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.85);
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:999;
+}
+
+#playBtn{
+padding:20px 50px;
+font-size:35px;
+border:none;
+border-radius:15px;
+background:#00ff66;
+box-shadow:0 0 20px #00ff66;
+cursor:pointer;
+animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.1);}
+100%{transform:scale(1);}
+}
+
+
+#againBtn{
+position:fixed;
+top:55%;
+left:50%;
+transform:translate(-50%,-50%);
+padding:15px 35px;
+font-size:25px;
+border:none;
+border-radius:15px;
+background:#00ff66;
+display:none;
+z-index:1000;
+}
+
 </style>
 </head>
 <body>
+    <div id="startScreen">
+    <h1>🐦 Flappy Bird</h1>
+    <button id="playBtn">▶ Play</button>
+</div>
 <h2>🐦 Flappy Bird</h2>
 <div id="score">0</div>
 <canvas id="game" width="360" height="600"></canvas><br>
+<button id="againBtn" onclick="restart()" style="display:none;">
+🔄 Play Again
+</button>
 <button onclick="restart()">🔄 Restart</button>
 
 <script>
@@ -67,13 +120,14 @@ if(!gameOver) addPipe();
 function update(){
 if(gameOver) return;
 
+
 bird.v+=0.45;
 bird.y+=bird.v;
 
 if(bird.y<0 || bird.y>canvas.height){
 gameOver=true;
+document.getElementById("againBtn").style.display="inline-block";
 }
-
 for(let p of pipes){
 p.x-=3;
 
@@ -89,6 +143,7 @@ bird.x-15<p.x+60 &&
 (bird.y-15<p.top || bird.y+15>p.bottom)
 ){
 gameOver=true;
+document.getElementById("againBtn").style.display="inline-block";
 }
 }
 
@@ -117,17 +172,27 @@ ctx.fillText("Game Over",70,300);
 }
 
 function loop(){
-update();
-draw();
-requestAnimationFrame(loop);
+    if(!started) return;
+
+    update();
+    draw();
+    requestAnimationFrame(loop);
 }
 
 function restart(){
 init();
+document.getElementById("againBtn").style.display="none";
 }
 
-init();
-loop();
+let started = false;
+
+document.getElementById("playBtn").onclick = () => {
+    document.getElementById("startScreen").style.display = "none";
+    started = true;
+    init();
+    loop();
+};
+
 </script>
 </body>
 </html>
