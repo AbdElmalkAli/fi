@@ -2,20 +2,23 @@
 <html lang="ar">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Memory Game</title>
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Flappy Bird </title>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
-<h1>🧠 Memory Game</h1>
-<p id="status">اعثر على كل الأزواج</p>
-
-<div id="game"></div>
-
-<button onclick="startGame()">إعادة اللعب</button>
+    <div id="startScreen">
+    <h1>🐦 Flappy Bird</h1>
+    <button id="playBtn">▶ Play</button>
+</div>
+<h2>🐦 Flappy Bird</h2>
+<div id="score">0</div>
+<canvas id="game" width="360" height="600"></canvas><br>
+<button id="againBtn" onclick="restart()" style="display:none;">
+🔄 Play Again
+</button>
+<button onclick="restart()">🔄 Restart</button>
 
 <script src="js/main.js"></script>
-
 </body>
 </html>
